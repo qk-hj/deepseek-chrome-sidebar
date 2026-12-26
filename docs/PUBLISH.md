@@ -13,7 +13,7 @@ Description 可粘贴：`Unofficial Chrome sidebar for DeepSeek: selected-text c
 1. Open **GitHub Desktop** and sign in.
 2. Choose **File → Add local repository… → Choose…** and select this folder. If Desktop says this is not a Git repository, click **create a repository here instead**, keep the existing folder location, and click **Create repository**. Keep **Git ignore** and **License** as **None** so the prepared files are not replaced.
 3. Review **Changes**. Check that no keys, private documents, browser data or `node_modules` are included.
-4. If there are uncommitted changes, enter **Summary**: `Public preview v0.8.3`, then click **Commit to main** (or the actual default branch shown). Desktop may already create the initial commit during repository creation.
+4. If there are uncommitted changes, enter **Summary**: `Public preview v0.8.4`, then click **Commit to main** (or the actual default branch shown). Desktop may already create the initial commit during repository creation.
 5. Click **Publish repository**. Set **Name** to `deepseek-chrome-sidebar`.
 6. For a public project, uncheck **Keep this code private**, then click **Publish repository**.
 
@@ -24,10 +24,10 @@ Description 可粘贴：`Unofficial Chrome sidebar for DeepSeek: selected-text c
 以后重新打包可在仓库根目录运行 `powershell -NoProfile -File scripts/package.ps1`。默认输出到同级 `DeepSeek-Sidebar-Release` 文件夹；不会覆盖已有包，需要另选输出目录或先自行保留旧包。生成源码包和只含扩展/说明的安装包，不把依赖、测试截图或 Git 历史打进去。
 
 1. Open the repository on GitHub → **Releases → Draft a new release**.
-2. Choose **Choose a tag → Create new tag**: `v0.8.3`. Target the default branch you just published (normally `main`).
-3. Set **Release title**: `v0.8.3 — Reading and reliability fixes`.
+2. Choose **Choose a tag → Create new tag**: `v0.8.4`. Target the default branch you just published (normally `main`).
+3. Set **Release title**: `v0.8.4`.
 4. Paste the text from `docs/RELEASE_NOTES.md` into the description.
-5. Attach `DeepSeek-Chrome-Sidebar-v0.8.3.zip` and `SHA256SUMS-v0.8.3.txt` from the sibling **DeepSeek-Sidebar-Release** folder — not the source archive. The 0.8.2 ZIP files are old snapshots; do not attach them to this release.
+5. Attach `DeepSeek-Chrome-Sidebar-v0.8.4.zip` and `SHA256SUMS-v0.8.4.txt` from the sibling **DeepSeek-Sidebar-Release** folder — not the source archive. The 0.8.2 ZIP files are old snapshots; do not attach them to this release.
 6. Check **This is a pre-release**, review, then click **Publish release**.
 
 源码应作为仓库文件发布，不要只把源码 ZIP 提交进仓库。测试 PDF、真实聊天截图、Key、npm 缓存和浏览器配置不上传。

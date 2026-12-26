@@ -17,9 +17,10 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $files = @(Get-ChildItem -LiteralPath $repoRoot -Recurse -File | Where-Object {
   $relative = $_.FullName.Substring($repoRoot.Length + 1).Replace('\', '/')
-  $relative -notmatch '^(node_modules|\.git|dist|coverage|test-results|playwright-report)/' -and
+  $relative -notmatch '^(node_modules|dist|coverage|test-results|playwright-report)/' -and
   $relative -notmatch '^DeepSeek-Chrome-Sidebar-tests/.*\.png$' -and
   $relative -notmatch '\.(zip|log|pdf|pem|key)$' -and
+  $relative -notmatch '^\.git(/|$)' -and
   $_.Name -notmatch '^\.env($|\.)'
 })
 function Write-Zip([string]$target, [object[]]$items, [string]$prefix = '') {

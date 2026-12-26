@@ -21,7 +21,7 @@
 
 ## 使用
 
-### Update to 0.8.3
+### Update to 0.8.4
 
 If you already loaded this folder: open `chrome://extensions/`, find **DeepSeek 侧栏助手**, and click **Reload** (the circular arrow). Close the sidebar, refresh the webpage, then click the blue D to reopen it. Your API Key and saved conversations are preserved. No new permissions are required.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.4
+
+改善了防御性过度的情况。
+
 ## 0.8.3 — Reading and reliability fixes
 
 - Reusable PDF notes, interrupted-batch recovery, in-panel cost confirmation and cancel-to-on-demand fallback.

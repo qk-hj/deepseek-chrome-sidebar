@@ -19,7 +19,7 @@ const {chromium}=require('playwright');
     await page.locator('#readingDialog').waitFor({state:'visible'});await page.locator('#confirmReadingButton').click();assert.equal(await confirmed,true);
     const cancelled=page.evaluate(()=>confirmReading('取消读取测试',new AbortController().signal));
     await page.locator('#readingDialog').waitFor({state:'visible'});await page.keyboard.press('Escape');assert.equal(await cancelled,false);
-    assert.equal(await page.evaluate(()=>chrome.runtime.getManifest().version),'0.8.3');
+    assert.equal(await page.evaluate(()=>chrome.runtime.getManifest().version),'0.8.4');
     await page.evaluate(()=>{const button=document.createElement('button');button.id='open-native-test';button.textContent='Open native panel';button.addEventListener('click',()=>chrome.sidePanel.open({windowId:state.windowId}));document.body.append(button);});
     await page.locator('#open-native-test').click();
     await page.waitForFunction(()=>chrome.extension.getViews().some(view=>view!==window && typeof view.confirmReading==='function'),{timeout:10000});
@@ -30,6 +30,6 @@ const {chromium}=require('playwright');
       view.document.querySelector('#confirmReadingButton').click();return pending;
     });
     assert.equal(nativeAccepted,true);
-    console.log('PASS: actual unpacked 0.8.3 Chrome APIs/storage/CSP; confirmation/Escape cancellation; confirmation in real native side-panel container. No live API call.');
+    console.log('PASS: actual unpacked 0.8.4 Chrome APIs/storage/CSP; confirmation/Escape cancellation; confirmation in real native side-panel container. No live API call.');
   } finally {await context.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
