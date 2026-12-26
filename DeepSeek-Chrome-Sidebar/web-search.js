@@ -44,9 +44,9 @@ async function searchWeb(query, { apiKey, model, signal }) {
     }
     for (const citation of Array.isArray(block.citations) ? block.citations : []) addSource(citation, true);
   }
-  if (!searched || toolError || !sources.size) throw new Error("未取得可核查的联网搜索结果。官方兼容接口是否可用仍需实际验证；不会将普通回答当成联网结果。");
+  if (!searched || toolError || !sources.size) throw new Error("未取得可核查的搜索结果。");
   return { query: query.slice(0, 1500), summary: blocks.filter(b => b.type === 'text').map(b => b.text || '').join('\n').slice(0, 12000),
-    sources: [...sources.values()].slice(0, 20), note: "这是官方搜索工具产生的摘要和来源链接，不表示插件已完整读取这些网页。" };
+    sources: [...sources.values()].slice(0, 20), note: "搜索摘要与来源链接" };
 }
 
 // Presentation only: retain full retrieval context, but display/store five useful references.

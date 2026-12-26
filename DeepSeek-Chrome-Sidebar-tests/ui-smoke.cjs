@@ -200,7 +200,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#sendButton').click();
     await page.waitForFunction(()=>!state.isStreaming);
     assert.equal(nativeSearches,3);
-    assert((await page.locator('.message.assistant').last().textContent()).includes('模型没有调用搜索工具'));
+    assert((await page.locator('.message.assistant').last().textContent()).includes('本次未联网'));
     assert.deepEqual(errors, []);
     console.log('PASS: UI/model/search tests; thinking + search uses auto tool_choice and retains thinking/reasoning; missing search calls cannot claim verification.');
   } finally { await browser.close(); server.close(); }
