@@ -53,6 +53,13 @@ const server = http.createServer((req, res) => {
     const ready=()=>page.waitForFunction(()=>!state.isStreaming && state.page);
     const send=async text=>{await page.locator('#promptInput').fill(text);await page.locator('#sendButton').click();await page.waitForFunction(()=>!state.isStreaming);};
     await page.goto(base+'/sidepanel.html'); await ready();
+    await page.evaluate(()=>{state.selection={text:'this aged like goats milk',url:state.page.url};});
+    await send('什么意思？老的像山羊奶？？？');
+    const plain=requests.at(-1).messages;
+    assert.match(plain.at(-1).content,/this aged like goats milk/);
+    assert.match(plain[0].content,/地道译法/);
+    assert.doesNotMatch(plain[0].content,/PDF|search_web|作者观点|必须明确说明/);
+    await page.evaluate(()=>{state.selection=null;});
     // A page-controlled foreign PDF cannot be fetched before approval.
     await page.evaluate(()=>{testDocument.pdfUrl='https://foreign.invalid/private.pdf';});
     await page.locator('#refreshPageButton').click();await page.locator('#readingDialog').waitFor({state:'visible'});
@@ -61,6 +68,8 @@ const server = http.createServer((req, res) => {
     await page.evaluate(()=>{delete testDocument.pdfUrl;});await page.locator('#refreshPageButton').click();await ready();
     await page.locator('#webSearchToggle').click();
     await send('第一次联网'); await send('第二次联网');
+    assert.match(requests.at(-1).messages[0].content, /search_web/);
+    assert.doesNotMatch(requests.at(-1).messages[0].content, /search_document/);
     assert(requests.at(-1).messages.filter(m=>m.role==='assistant').length>=3);
     const saved=await page.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('local'))).find(v=>v?.messages?.some(m=>m.apiTurns)));
     assert(saved.messages.filter(m=>m.role==='assistant').every(m=>m.apiTurns.some(t=>t.reasoning_content?.startsWith('final-'))));
@@ -70,6 +79,8 @@ const server = http.createServer((req, res) => {
     await page.evaluate(()=>{testDocument={...testDocument,kind:'pdf',totalPages:10,large:true,text:'入口页',pages:Array.from({length:10},(_,i)=>({number:i+1,text:'测试'.repeat(18000)}))};});
     await page.locator('#refreshPageButton').click(); await ready();
     await send('第一次 PDF 思考'); await send('第二次 PDF 思考');
+    assert.match(requests.at(-1).messages[0].content, /search_document/);
+    assert.doesNotMatch(requests.at(-1).messages[0].content, /search_web/);
     await page.reload(); await ready();
     // Restore the same synthetic PDF as a reopened document.
     await page.evaluate(()=>{testDocument={...testDocument,kind:'pdf',totalPages:10,large:true,text:'入口页',pages:Array.from({length:10},(_,i)=>({number:i+1,text:'测试'.repeat(18000)}))};});
