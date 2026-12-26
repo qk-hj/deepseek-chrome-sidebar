@@ -32,6 +32,6 @@ Description 可粘贴：`Unofficial Chrome sidebar for DeepSeek: selected-text c
 
 源码应作为仓库文件发布，不要只把源码 ZIP 提交进仓库。测试 PDF、真实聊天截图、Key、npm 缓存和浏览器配置不上传。
 
-发布前确认你愿意以根目录 MIT 许可公开自有代码；第三方文件继续适用各自许可。建议在 **Settings → Code security** 中启用可用的秘密扫描、推送保护及私密漏洞报告功能。
+发布前确认你愿意以根目录 MITNC-1.0 许可公开自有代码；第三方文件继续适用各自许可。建议在 **Settings → Code security** 中启用可用的秘密扫描、推送保护及私密漏洞报告功能。
 
 参考：[GitHub 文件上传](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)、[GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)。

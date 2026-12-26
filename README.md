@@ -86,7 +86,7 @@ PDF 回归当前是固定场景：18 页 SeqAcademy v4 论文，以及可选的 
 - [发布到 GitHub 的步骤](docs/PUBLISH.md)
 - [版本记录](CHANGELOG.md) · [发布说明](docs/RELEASE_NOTES.md)
 - 提 Issue 时附版本、Chrome 版本、复现步骤和脱敏截图；不要附 API Key、私人文档或完整浏览记录。
-- 自有代码采用 [MIT](LICENSE)；第三方 PDF.js、字体和 CMaps 保持各自许可，见 [第三方声明](THIRD_PARTY_NOTICES.md)。图标为独立绘制的蓝底白色 D，不使用官方鲸鱼资源。
+- 本项目为源码可用（source-available），原创代码和文档采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)；第三方 PDF.js、字体和 CMaps 保持各自许可，见 [第三方声明](THIRD_PARTY_NOTICES.md)。图标为独立绘制的蓝底白色 D，不使用官方鲸鱼资源。
 
 
 

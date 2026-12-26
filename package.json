@@ -3,7 +3,7 @@
   "version": "0.8.4",
   "private": true,
   "description": "Development tooling for an unofficial DeepSeek Chrome sidebar",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": { "node": ">=24" },
   "scripts": {
     "test": "node DeepSeek-Chrome-Sidebar-tests/document-tools.cjs && node DeepSeek-Chrome-Sidebar-tests/full-read-cache.cjs && node DeepSeek-Chrome-Sidebar-tests/link-events.cjs && node DeepSeek-Chrome-Sidebar-tests/web-search.cjs && node scripts/audit.cjs",
